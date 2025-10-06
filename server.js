@@ -19,10 +19,11 @@ const server = createServer(app);
 // Socket.IO setup with CORS
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:3000", // React app URL
+    origin: ["https://supreme-court-opinion.netlify.app", "http://localhost:3000"],
     methods: ["GET", "POST"]
   }
 });
+
 
 app.use(cors());
 app.use(express.json());
@@ -67,5 +68,6 @@ app.get("/", (req, res) => res.send("Supreme Court App API running ✅"));
 
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+
 
 export { io };
